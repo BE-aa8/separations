@@ -740,3 +740,5 @@ Also re-derived by hand:
 - Delete the `GEMINI_API_KEY` secret here, or revoke the key in Google AI Studio, if it is no longer needed.
 - Confirm a spending cap or budget alert on the Google billing account.
 - Older branches still carry the original workflow file. Deleting the secret covers those too.
+
+**Follow-up (2026-11-30):** Andrew deleted the `GEMINI_API_KEY` repository secret. No secrets remain in this repo; the Gemini build stays live as static files at `/gemini/`.
