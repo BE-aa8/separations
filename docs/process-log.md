@@ -716,3 +716,27 @@ Also re-derived by hand:
   - Automated task notifications are left out.
   - The claude.ai, Gemini and ChatGPT chats are not in this log; their outputs are in `docs/`.
 - **Deleted:** `netlify.toml` from the repo, and the local `dist/` folder (old Netlify-era zips; it was git-ignored, so it was never in the repo). Nothing in CI or the site referenced either.
+
+## 2026-11-30 — security check
+
+**Prompt:** "make sure everything that needs to be secure is secure. No passwords, API key budgeting locked, etc"
+
+**Checked:**
+- **Secrets in the repo:** every file in all 139 commits on all 9 branches, scanned for API keys (Google, OpenAI, Anthropic, GitHub, AWS, Slack, Netlify), private keys, hard-coded passwords and token assignments, and `.env`/credential files. Nothing found.
+  - The only hit was a variable named TOKEN in a third-party design skill's local preview script (branch `claude/wonderful-keller-zvz7ob`). It is set at runtime and is not a secret.
+  - The site has no keys. The Gemini key exists only as the GitHub secret `GEMINI_API_KEY`.
+- **Access:** BE-aa8 is the only collaborator (admin).
+- **Workflows:**
+  - `ci.yml` and `pages.yml` have read-only or Pages-only permissions and use no secrets. Fork pull requests get no secrets.
+  - `gemini-build.yml` (the only user of the key) can only be started by hand (`workflow_dispatch`).
+- **Gemini budget:** the spending guard reads `docs/gemini-build/costs.tsv` on `gemini/pro`. The logged estimate is $36.61, against the $6 cap. Those estimates are deliberately pessimistic; the actual spend reported in the comparison was ≈ $2.85. Either way the guard already refuses to start.
+
+**Changed:**
+- **Gemini workflow switched off.** The job now runs only if the repository variable `GEMINI_BUILD_ENABLED` is `true`. That variable is not set, so the key cannot be used from this repo by accident.
+- **Integrity hashes on the main site's CDN files.** KaTeX CSS/JS, auto-render and Plotly now carry `integrity` hashes, verified identical from jsDelivr and from the official npm tarballs. If the CDN ever served altered code, the browser would refuse to run it.
+  - The Gemini build (`site/gemini/`) was left untouched, per the project rule.
+
+**For Andrew (cannot be done from here):**
+- Delete the `GEMINI_API_KEY` secret here, or revoke the key in Google AI Studio, if it is no longer needed.
+- Confirm a spending cap or budget alert on the Google billing account.
+- Older branches still carry the original workflow file. Deleting the secret covers those too.

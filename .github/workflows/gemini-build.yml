@@ -36,6 +36,10 @@ concurrency:
 
 jobs:
   gemini:
+    # Locked: the Gemini build is finished, so this job (the only thing that uses GEMINI_API_KEY) is
+    # switched off. To run it again, add the repository variable GEMINI_BUILD_ENABLED = true
+    # (Settings > Secrets and variables > Actions > Variables), then delete it afterwards.
+    if: vars.GEMINI_BUILD_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
