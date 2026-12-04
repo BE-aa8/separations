@@ -1239,3 +1239,33 @@ html.deck-fs-open, html.deck-fs-open body { overflow: hidden; }
 .deck.in-fs .deck-thumbs { display: none; }
 
 .vd-link { margin: var(--s3) 0 0; color: var(--muted); font-size: var(--fs-sm, 0.92rem); }
+
+/* =====================================================================
+   Contact strip above the header (scrolls away; the tab bar stays sticky)
+   ===================================================================== */
+.contact-bar { background: var(--ink); color: var(--ink-text); border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.82rem; position: relative; overflow: hidden; }
+.contact-bar::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 220% at 100% 50%, rgba(166, 187, 67, 0.14), transparent 70%); }
+.contact-bar .wrap { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 36px; }
+.cb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(166, 187, 67, 0.55); animation: cb-pulse 2.4s ease-out infinite; flex: 0 0 auto; }
+@keyframes cb-pulse { 0% { box-shadow: 0 0 0 0 rgba(166, 187, 67, 0.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(166, 187, 67, 0); } }
+html[data-motion="off"] .cb-dot { animation: none; }
+.cb-label { font: 600 0.68rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: rgba(240, 241, 235, 0.55); }
+.cb-mail { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-text); text-decoration: none; font-weight: 550; letter-spacing: 0.005em;
+  background: linear-gradient(var(--lime), var(--lime)) 0 100% / 0 1px no-repeat; padding: 3px 0; transition: background-size 0.35s ease, color 0.2s ease; }
+.cb-mail svg { color: var(--lime); flex: 0 0 auto; }
+.cb-mail:hover, .cb-mail:focus-visible { color: #fff; background-size: 100% 1px; }
+.cb-copy { font: 600 0.7rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-text); cursor: pointer;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 6px 11px; min-height: 26px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.cb-copy:hover, .cb-copy:focus-visible { border-color: rgba(166, 187, 67, 0.7); background: rgba(166, 187, 67, 0.12); }
+.cb-copy.is-done { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+.cb-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 700px) {
+  .contact-bar .wrap { justify-content: center; }
+}
+@media (max-width: 400px) {
+  .cb-label { display: none; }
+}
+@media print { .contact-bar .cb-copy, .contact-bar .cb-dot { display: none; } }

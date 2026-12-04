@@ -213,6 +213,20 @@ const watch = (page, errors) => {
   await ctx.close();
 }
 
+// ---------- contact strip: mailto link above the header, address not written in the HTML source ----------
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await stub(ctx);
+  const page = await ctx.newPage();
+  const res = await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const html = await res.text();
+  const c = await page.evaluate(() => ({ href: document.getElementById('cb-mail')?.href, text: document.querySelector('#cb-mail .cb-addr')?.textContent,
+    above: document.querySelector('.contact-bar').getBoundingClientRect().bottom <= document.querySelector('.site-header').getBoundingClientRect().top + 1 }));
+  if (c.href !== 'mailto:andrewaldr@gmail.com' || c.text !== 'andrewaldr@gmail.com' || !c.above) fail(`contact strip wrong (${JSON.stringify(c)})`);
+  if (/andrewaldr@gmail\.com/.test(html)) fail('email address should not appear as plain text in the HTML source');
+  await ctx.close();
+}
+
 // ---------- video hook rejects a malformed ID ----------
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });

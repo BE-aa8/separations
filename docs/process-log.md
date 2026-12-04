@@ -742,3 +742,13 @@ Also re-derived by hand:
 - Older branches still carry the original workflow file. Deleting the secret covers those too.
 
 **Follow-up (2026-11-30):** Andrew deleted the `GEMINI_API_KEY` repository secret. No secrets remain in this repo; the Gemini build stays live as static files at `/gemini/`.
+
+## 2026-12-04 — contact email on the site
+
+**Prompt:** "could you add my personal email to the top of my website in a fashionable way: andrewaldr@gmail.com"
+
+**Done:**
+- A slim contact strip above the header, in the header's dark style: pulsing lime dot (still when motion is off), "Get in touch" label, envelope icon and mailto link with a lime underline on hover, and a pill "Copy" button that turns lime and reads "Copied".
+- On phones the strip is centered and the label is hidden, so it stays one row down to 320 px. It scrolls away; the tab bar stays sticky.
+- The address is assembled by a small script from two data attributes, so it never appears as plain text in the HTML source, which most spam scrapers read. A `noscript` fallback shows "andrewaldr [at] gmail [dot] com".
+- New test in `browser-pages.mjs`: the strip sits above the header, the link is the correct mailto, and the address is not in the HTML source. Full suite passes.
