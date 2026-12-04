@@ -35,6 +35,19 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub sometimes reports "No artifacts named github-pages" a second after a successful upload
+      # (seen Nov 27 and Dec 4). Retry once after a pause instead of needing a manual re-run.
       - name: Deploy
-        id: deployment
+        id: first
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: Wait before retrying
+        if: steps.first.outcome == 'failure'
+        run: sleep 45
+      - name: Deploy (retry)
+        id: retry
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - name: Page URL
+        id: deployment
+        run: echo "page_url=${{ steps.first.outputs.page_url || steps.retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"

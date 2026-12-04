@@ -752,3 +752,4 @@ Also re-derived by hand:
 - On phones the strip is centered and the label is hidden, so it stays one row down to 320 px. It scrolls away; the tab bar stays sticky.
 - The address is assembled by a small script from two data attributes, so it never appears as plain text in the HTML source, which most spam scrapers read. A `noscript` fallback shows "andrewaldr [at] gmail [dot] com".
 - New test in `browser-pages.mjs`: the strip sits above the header, the link is the correct mailto, and the address is not in the HTML source. Full suite passes.
+- Deploy hiccup again: GitHub reported "No artifacts named github-pages" right after a successful upload, as on Nov 27. A manual deploy put the strip live, and it was verified live (byte match, the contact checks at 5 widths × 2 themes, the pages test). `pages.yml` now retries the deploy once after 45 s, so this no longer needs a manual re-run.
